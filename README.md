@@ -1,64 +1,95 @@
-# Hi, I'm Theo Ye
+<p align="center">
+  <img src="assets/profile-banner.svg" alt="Theo Ye portfolio banner" width="100%" />
+</p>
 
-Mathematics & Statistics student at the University of Manchester, focused on data analytics, AI product thinking, and practical AI-assisted workflows.
+<p align="center">
+  <img src="https://img.shields.io/badge/Mathematics%20%26%20Statistics-University%20of%20Manchester-0F172A?style=for-the-badge" alt="University of Manchester Mathematics and Statistics" />
+  <img src="https://img.shields.io/badge/Target-Data%20Analytics%20%7C%20AI%20Product-0D9488?style=for-the-badge" alt="Target roles" />
+</p>
 
-I use Python, SQL, Excel, Power BI, and AI tools to turn messy questions into structured analysis, product ideas, and working prototypes.
+<p align="center">
+  <a href="https://github.com/11gg-cpu/ai-resume-optimizer">AI Resume Optimizer</a> ·
+  <a href="https://github.com/11gg-cpu/game-spending-user-behavior-analytics">Game Analytics</a> ·
+  <a href="https://github.com/11gg-cpu/content-trend-analyzer">Content Trends</a> ·
+  <a href="https://github.com/11gg-cpu/ai-product-manager-toolkit">AI PM Toolkit</a>
+</p>
 
-## Focus Areas
+## Profile
 
-- Data analysis: cleaning, exploratory analysis, visualization, statistical reasoning, dashboard storytelling.
-- AI product: user needs, MVP design, prompt workflows, workflow automation, AI-assisted research.
-- Product analytics: user behavior, content trends, monetization, segmentation, and retention thinking.
-- Vibe coding: using ChatGPT, Claude, Gemini, Cursor, Codex, and Canva to move from idea to usable demo quickly.
+I am Theo Ye, a Mathematics & Statistics student at the University of Manchester, building a portfolio around data analytics, AI product thinking, and practical AI-assisted workflows.
 
-## Tech Stack
+I like turning unclear questions into structured metrics, small prototypes, dashboards, and product documents that a real user or team could act on.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-336791?style=flat&logo=postgresql&logoColor=white)
-![Excel](https://img.shields.io/badge/Excel-217346?style=flat&logo=microsoftexcel&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
-![R](https://img.shields.io/badge/R-276DC3?style=flat&logo=r&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
-![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat&logo=openai&logoColor=white)
+## Portfolio Snapshot
+
+| Signal | What it shows |
+| --- | --- |
+| Quantitative foundation | Statistics, time-series analysis, ODE simulation, correlation analysis |
+| Data analytics execution | Python, SQL, Excel, Power BI thinking, KPI design, dashboard storytelling |
+| AI product direction | PRD templates, competitor analysis, MVP planning, prompt workflow design |
+| Product analytics | Gaming user behavior, retention, monetization, content engagement |
+| AI workflow | ChatGPT, Claude, Gemini, Cursor, Codex, and Canva used with human validation |
 
 ## Featured Projects
 
-| Project | What it shows |
-| --- | --- |
-| [AI Resume Optimizer](https://github.com/11gg-cpu/ai-resume-optimizer) | JD parsing, ATS keyword extraction, STAR rewriting, prompt workflow design |
-| [Game Spending & User Behavior Analytics](https://github.com/11gg-cpu/game-spending-user-behavior-analytics) | User segmentation, monetization analysis, gaming product insight |
-| [TikTok / YouTube Content Trend Analyzer](https://github.com/11gg-cpu/content-trend-analyzer) | Content tagging, engagement metrics, trend analysis, creator analytics |
-| [AI Product Manager Toolkit](https://github.com/11gg-cpu/ai-product-manager-toolkit) | PRD templates, competitor analysis, user persona design, MVP planning |
-| [Excel Business Analytics Practice](https://github.com/11gg-cpu/excel-business-analytics-practice) | Excel cleaning, pivot tables, dashboard design, business recommendations |
-| [Personal AI Workflow Portfolio](https://github.com/11gg-cpu/personal-ai-workflow-portfolio) | Practical AI tool usage across job search, analysis, presentation, automation |
+<p align="center">
+  <a href="https://github.com/11gg-cpu/ai-resume-optimizer">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=11gg-cpu&repo=ai-resume-optimizer&theme=transparent&hide_border=true" alt="AI Resume Optimizer" />
+  </a>
+  <a href="https://github.com/11gg-cpu/game-spending-user-behavior-analytics">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=11gg-cpu&repo=game-spending-user-behavior-analytics&theme=transparent&hide_border=true" alt="Game Spending Analytics" />
+  </a>
+</p>
 
-## Data Analytics Skills
+<p align="center">
+  <a href="https://github.com/11gg-cpu/content-trend-analyzer">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=11gg-cpu&repo=content-trend-analyzer&theme=transparent&hide_border=true" alt="Content Trend Analyzer" />
+  </a>
+  <a href="https://github.com/11gg-cpu/ai-product-manager-toolkit">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=11gg-cpu&repo=ai-product-manager-toolkit&theme=transparent&hide_border=true" alt="AI Product Manager Toolkit" />
+  </a>
+</p>
 
-- Exploratory data analysis and descriptive statistics.
-- Time-series thinking, correlation analysis, segmentation, and metric design.
-- Dashboard storytelling with Excel and Power BI.
-- Translating analysis into product and business recommendations.
+<p align="center">
+  <a href="https://github.com/11gg-cpu/excel-business-analytics-practice">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=11gg-cpu&repo=excel-business-analytics-practice&theme=transparent&hide_border=true" alt="Excel Business Analytics Practice" />
+  </a>
+  <a href="https://github.com/11gg-cpu/personal-ai-workflow-portfolio">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=11gg-cpu&repo=personal-ai-workflow-portfolio&theme=transparent&hide_border=true" alt="Personal AI Workflow Portfolio" />
+  </a>
+</p>
 
-## AI Workflow
+## What I Bring
 
-I use AI tools as structured collaborators:
+```text
+Data question -> metric design -> analysis workflow -> insight -> product or business recommendation
+```
 
-1. Clarify the problem and success criteria.
-2. Break work into data, product, and execution tasks.
-3. Use AI to accelerate research, draft analysis plans, generate code scaffolds, and improve writing.
-4. Validate outputs manually through data checks, reasoning, and iteration.
+- I use statistics to make analysis more disciplined.
+- I use AI tools to move faster, but keep human review in the loop.
+- I think about products through user problems, feedback loops, and measurable outcomes.
+- I document projects so recruiters can understand the value quickly.
 
-## Product Thinking
+## Stack
 
-My portfolio is built around small but complete MVPs: clear user problem, practical workflow, simple evidence, and a useful output. I care about whether a tool helps a real user make a better decision faster.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-334155?style=flat-square&logo=postgresql&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
+![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white)
+![Canva](https://img.shields.io/badge/Canva-00C4CC?style=flat-square&logo=canva&logoColor=white)
 
-## GitHub Stats
+## GitHub Activity
 
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=11gg-cpu&show_icons=true&theme=default&hide_border=true)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=11gg-cpu&layout=compact&hide_border=true)
+<p>
+  <img src="https://github-readme-stats.vercel.app/api?username=11gg-cpu&show_icons=true&hide_border=true&rank_icon=github" alt="GitHub stats" height="150" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=11gg-cpu&layout=compact&hide_border=true" alt="Top languages" height="150" />
+</p>
 
 ## Contact
 
-- Email: your.email@example.com
-- LinkedIn: https://www.linkedin.com/in/your-linkedin
-- Portfolio: coming soon
+- GitHub: [11gg-cpu](https://github.com/11gg-cpu)
+- LinkedIn: add your LinkedIn URL here
+- Email: use the email on my CV
