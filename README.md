@@ -14,11 +14,29 @@
   <a href="https://github.com/11gg-cpu/ai-product-manager-toolkit">AI PM Toolkit</a>
 </p>
 
+<p align="center">
+  <a href="mailto:steventang30999@gmail.com">
+    <img src="https://img.shields.io/badge/Email-steventang30999%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Theo Ye" />
+  </a>
+  <a href="https://github.com/11gg-cpu?tab=repositories">
+    <img src="https://img.shields.io/badge/View-All%20Projects-111827?style=for-the-badge&logo=github&logoColor=white" alt="View all projects" />
+  </a>
+</p>
+
 ## Profile
 
 I am Theo Ye, a Mathematics & Statistics student at the University of Manchester, building a portfolio around data analytics, AI product thinking, and practical AI-assisted workflows.
 
 I like turning unclear questions into structured metrics, small prototypes, dashboards, and product documents that a real user or team could act on.
+
+## For Recruiters
+
+| If you are hiring for... | Start here |
+| --- | --- |
+| Data analyst intern | [Excel Business Analytics Practice](https://github.com/11gg-cpu/excel-business-analytics-practice), [UK Produce Market Price Analytics](https://github.com/11gg-cpu/uk-produce-market-price-analytics) |
+| AI product / AI PM intern | [AI Product Manager Toolkit](https://github.com/11gg-cpu/ai-product-manager-toolkit), [AI Resume Optimizer](https://github.com/11gg-cpu/ai-resume-optimizer) |
+| AI operations / workflow roles | [Personal AI Workflow Portfolio](https://github.com/11gg-cpu/personal-ai-workflow-portfolio), [Content Trend Analyzer](https://github.com/11gg-cpu/content-trend-analyzer) |
+| Product analytics / consumer apps | [Game Spending & User Behavior Analytics](https://github.com/11gg-cpu/game-spending-user-behavior-analytics), [Content Trend Analyzer](https://github.com/11gg-cpu/content-trend-analyzer) |
 
 ## Portfolio Snapshot
 
@@ -92,4 +110,4 @@ Data question -> metric design -> analysis workflow -> insight -> product or bus
 
 - GitHub: [11gg-cpu](https://github.com/11gg-cpu)
 - LinkedIn: add your LinkedIn URL here
-- Email: use the email on my CV
+- Email: [steventang30999@gmail.com](mailto:steventang30999@gmail.com)
