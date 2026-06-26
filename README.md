@@ -88,6 +88,11 @@ Data question -> metric design -> analysis workflow -> insight -> product or bus
 - I think about products through user problems, feedback loops, and measurable outcomes.
 - I document projects so recruiters can understand the value quickly.
 
+## Portfolio Maintenance
+
+- Contribution strategy: [`docs/github-contribution-strategy.md`](docs/github-contribution-strategy.md)
+- Weekly review workflow: `.github/workflows/weekly-portfolio-review.yml`
+
 ## Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
