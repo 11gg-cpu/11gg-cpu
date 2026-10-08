@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+        keywordstyle=\color{blue},commentstyle=\color{gray},showstringspaces=false}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\title{Group Assignment 3\\[2pt]\large Premium Membership Launch: Regression Discontinuity in Time}
+\author{Group Members: \underline{\hspace{8cm}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Data Overview}
+The file \texttt{data\_group\_assignment.csv} contains $2{,}160$ city--day observations:
+180 days for each of \textbf{12} cities (the assignment text says 13, but the file
+contains cities 1--12). Cities 1 and 2 are treated; the program starts on day 91,
+i.e.\ $\text{after}=1$ for days $91$--$180$ and the cutoff lies between days 90 and 91.
+There are no missing values. All analysis was done in Python
+(\texttt{pandas}, \texttt{statsmodels}); the full script is in Appendix~\ref{app:code}.
+
+%=====================================================================
+\section*{Problem 1 (6 points)}
+%=====================================================================
+
+\subsection*{(a) Visualization}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_all.pdf}
+  \caption{Daily sales of all 12 cities. Treated cities in colour, control cities in grey.
+  The dashed line marks the launch (between day 90 and 91).}
+  \label{fig:all}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_treated.pdf}
+  \caption{Daily sales of the two treated cities only (thin: daily; thick: 7-day centred moving average).}
+  \label{fig:treated}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig_avg.pdf}
+  \caption{Average daily sales: treated cities vs.\ control cities.}
+  \label{fig:avg}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig_cov.pdf}
+  \caption{Covariates over time (averages of treated vs.\ control cities).}
+  \label{fig:cov}
+\end{figure}
+
+\subsection*{(b) Observations}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Strong non-linear upward trend in every city.} Sales grow quickly in the first
+  $\sim$30 days and then flatten out (a concave, almost log-shaped curve). This trend is common
+  to treated and control cities, so a simple pre/post comparison would confound the program
+  with ordinary growth.
+  \item \textbf{A visible level jump in the treated cities right after day 90.} Figure~\ref{fig:treated}
+  shows a clear upward shift of sales for both treated cities shortly after the launch; no similar
+  jump is visible for the grey control series in Figure~\ref{fig:all}. The jump appears to build
+  up over a few days rather than happening exactly on day 91, suggesting a short delay before the
+  effect kicks in.
+  \item \textbf{The jump is larger in City 1 than in City 2.} Raw post/pre growth in mean sales:
+  \begin{center}
+  \begin{tabular}{lcc}
+  \toprule
+  & Mean sales pre (days 1--90) & Post/pre growth \\
+  \midrule
+  City 1 (treated) & 22{,}664 & $+31.8\%$ \\
+  City 2 (treated) & 26{,}901 & $+25.3\%$ \\
+  Control cities 3--12 & 24{,}143--33{,}344 & $+11.1\%$ to $+15.3\%$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Since control cities also grew by about 11--15\% purely due to the trend, the naive
+  pre/post difference greatly overstates the treatment effect; the ``excess'' growth of the
+  treated cities is roughly 10--20 percentage points, consistent with a positive program effect
+  that is larger for City~1.
+  \item \textbf{Covariates are stable and balanced.} New customers ($\approx 500$/day) and
+  ad spending ($\approx \$10$K/day) fluctuate around constant means with no break at day 90 and
+  no difference between treated and control cities (treated: $499.7 \to 497.1$ new customers,
+  $9.94 \to 9.79$ ad spend; control: $500.8 \to 500.2$ and $10.04 \to 10.01$). Hence the jump is
+  not driven by a change in marketing or customer acquisition.
+  \item \textbf{Weak day-of-week seasonality and noisy daily sales.} Day-to-day fluctuations are
+  sizeable, but day-of-week differences are small (about 1--3\% in log sales).
+\end{enumerate}
+
+%=====================================================================
+\section*{Problem 2 (14 points)}
+%=====================================================================
+
+\subsection*{(a) Assumptions required for RDiT}
+
+\begin{enumerate}[leftmargin=*,label=\textbf{A\arabic*.}]
+  \item \textbf{Continuity / smoothness of the counterfactual.} Without the program, (log) sales
+  would have evolved \emph{smoothly} through the cutoff; i.e.\ the time trend $f_1(t)$ correctly
+  captures how sales would have moved and has no jump at $t=0$.
+  \item \textbf{No other concurrent changes (no confounding shocks at the cutoff).} No other event
+  (policy change, promotion, holiday, competitor action, change in marketing) occurs at the same time.
+  \item \textbf{No anticipation / manipulation of the timing.} Users and the firm do not change
+  behaviour before the launch (e.g.\ because of an announcement), and the launch date is not chosen
+  strategically based on expected sales.
+  \item \textbf{Sharp and immediate effect at the cutoff.} The treatment switches on exactly at the
+  cutoff and its effect shows up immediately (no gradual phase-in or delayed response), so the
+  discontinuity $\delta$ measures the effect.
+  \item \textbf{Correct functional form and well-behaved errors.} The polynomial trend (and its
+  post-period change $f_2(t)$) is correctly specified, and the error term is (conditionally) mean
+  zero; with time-series data, serial correlation must be accounted for in inference.
+\end{enumerate}
+
+\subsection*{(b) Which assumptions are likely satisfied or violated?}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{A2 (no concurrent changes) -- likely satisfied.} The platform made no other business
+  changes, and the covariates (ad spend, new customers) show no break at day 90
+  (Figure~\ref{fig:cov}). Control cities show no visible jump either.
+  \item \textbf{A3 (no anticipation/manipulation) -- likely satisfied.} There was no pre-announcement,
+  and the launch date was essentially random (not timed to maximise performance). No pre-launch dip or
+  rise is visible.
+  \item \textbf{A4 (immediate effect) -- likely violated.} The plots suggest the effect builds up
+  over a few days after day 90 rather than jumping exactly at day 91.
+  \item \textbf{A1/A5 (smooth counterfactual and correct functional form) -- questionable.} The trend is
+  strongly non-linear and concave (fast growth then saturation). A low-order polynomial may not fit
+  this shape well near the cutoff; the polynomial tends to bend at the edge of the pre-period
+  (Figure~\ref{fig:rdit}), which can create or distort a discontinuity. Daily sales are also
+  serially correlated, so OLS standard errors are too small.
+\end{itemize}
+
+\subsection*{(c) Implications for the RDiT analysis}
+
+\begin{itemize}[leftmargin=*]
+  \item Model the non-linear trend flexibly: use $\log(\text{sales})$ and a 2nd-order polynomial,
+  allowing the trend to differ after the launch ($f_2(t)T_t$); check robustness to the polynomial order
+  and to a narrower window around the cutoff.
+  \item Control for the covariates ($\log$ ad spend, $\log$ new customers) and day-of-week fixed
+  effects to absorb variation not related to the program and to improve precision.
+  \item Because of the delayed effect, the estimated jump at day 91 is likely \emph{attenuated}
+  (the first few post days still look ``untreated''). A ``donut'' specification that drops the first
+  days after the launch, or moving the cutoff to the day the effect actually starts, is a useful check.
+  \item Use heteroskedasticity- and autocorrelation-consistent (Newey--West/HAC) standard errors,
+  and interpret the estimates with caution, since without control units we cannot separate the
+  program from an unmodelled change in the trend.
+\end{itemize}
+
+\subsection*{(d) RDiT estimation for the two treated cities}
+
+\paragraph{Specification.} For each treated city separately, with $t = \text{day} - 90.5$ (time
+centred at the cutoff) and $T_t = \mathbb{1}\{\text{day} \ge 91\}$ (= \texttt{after}):
+\begin{equation}
+\begin{aligned}
+\log(Y_t) = {}& \alpha + \underbrace{\beta_1 t + \beta_2 t^2}_{f_1(t)}
+  + \underbrace{(\gamma_1 t + \gamma_2 t^2)}_{f_2(t)}T_t + \delta T_t \\
+  & + \theta_1 \log(\text{Ad}_t) + \theta_2 \log(\text{NewCust}_t)
+  + \sum_{d} \lambda_d \,\text{DOW}_{d,t} + e_t .
+\end{aligned}
+\end{equation}
+$\delta$ is the discontinuity in log sales at the launch; $100\,(e^{\delta}-1)$ is the implied
+percentage effect. Standard errors are Newey--West (HAC, 7 lags); $n=180$ days per city.
+
+\begin{table}[H]
+\centering
+\caption{RDiT estimates (dependent variable: $\log$ sales). HAC standard errors in parentheses.}
+\label{tab:main}
+\begin{tabular}{lcc}
+\toprule
+ & City 1 & City 2 \\
+\midrule
+$\delta$ (\texttt{after}) & \textbf{0.1896}$^{***}$ & \textbf{0.1186}$^{***}$ \\
+ & (0.0403) & (0.0283) \\
+95\% CI for $\delta$ & [0.111, 0.269] & [0.063, 0.174] \\
+Implied effect $e^{\delta}-1$ & $+20.9\%$ & $+12.6\%$ \\[3pt]
+$t$ & $-0.0020^{**}$ & $-0.0029^{***}$ \\
+ & (0.0010) & (0.0011) \\
+$t^2$ & $-4.85\times10^{-5}{}^{***}$ & $-6.56\times10^{-5}{}^{***}$ \\
+ & ($1.27\times10^{-5}$) & ($1.44\times10^{-5}$) \\
+$t \times T$ & $0.0038^{**}$ & $0.0054^{***}$ \\
+ & (0.0015) & (0.0013) \\
+$t^2 \times T$ & $3.72\times10^{-5}{}^{*}$ & $4.90\times10^{-5}{}^{***}$ \\
+ & ($1.91\times10^{-5}$) & ($1.79\times10^{-5}$) \\
+$\log(\text{Ad spend})$ & $0.045^{**}$ & $0.017$ \\
+ & (0.020) & (0.013) \\
+$\log(\text{New customers})$ & $0.136$ & $0.140^{**}$ \\
+ & (0.094) & (0.068) \\
+Day-of-week FE & Yes & Yes \\
+Observations & 180 & 180 \\
+$R^2$ & 0.909 & 0.920 \\
+\bottomrule
+\multicolumn{3}{l}{\footnotesize $^{*}p<0.1$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/fig_rdit_c1.pdf}
+  \includegraphics[width=0.49\linewidth]{figures/fig_rdit_c2.pdf}
+  \caption{Fitted RDiT trends. Dots: log sales net of the covariate and day-of-week components;
+  line: fitted quadratic trend on each side of the cutoff.}
+  \label{fig:rdit}
+\end{figure}
+
+\paragraph{Robustness.}
+\begin{table}[H]
+\centering
+\caption{Sensitivity of $\hat\delta$ (HAC SE in parentheses).}
+\label{tab:robust}
+\begin{tabular}{lcc}
+\toprule
+Specification & City 1 & City 2 \\
+\midrule
+Main: $r=2$, with controls & 0.190 (0.040) & 0.119 (0.028) \\
+$r=2$, no covariates/DOW FE & 0.189 (0.044) & 0.121 (0.028) \\
+$r=1$ (linear trend) & 0.139 (0.022) & 0.054 (0.022) \\
+$r=3$ (cubic trend) & 0.110 (0.038) & 0.036 (0.019) \\
+Local linear, $\pm 30$ days & 0.152 (0.031) & 0.068 (0.014) \\
+Donut: drop days 91--93 & 0.234 (0.022) & 0.148 (0.018) \\
+Cutoff moved to day 94 & 0.222 (0.022) & 0.150 (0.017) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings.}
+\begin{itemize}[leftmargin=*]
+  \item The membership program increases sales significantly in both treated cities. In City 1,
+  log sales jump by $0.190$ at the launch ($\approx +20.9\%$, $p<0.001$); in City 2 by $0.119$
+  ($\approx +12.6\%$, $p<0.001$). The effect is clearly larger in City 1.
+  \item The quadratic trend terms are highly significant: sales grow at a decreasing rate
+  ($\beta_2<0$), confirming the concave trend. The positive $t\times T$ and $t^2\times T$ terms
+  indicate that the post-launch trend is somewhat different from the pre-trend (flatter decline in
+  growth), which may partly reflect the gradual build-up of the effect.
+  \item Covariates matter only modestly (ad-spend elasticity $\approx 0.02$--$0.05$, new-customer
+  elasticity $\approx 0.14$), and adding them barely changes $\hat\delta$, consistent with them being
+  balanced around the cutoff. Day-of-week effects are small (mostly within $\pm 3\%$).
+  \item The estimates are sensitive to the trend specification: a linear or cubic trend yields
+  smaller jumps, and accounting for the delayed start (donut/day-94 cutoff) yields larger ones.
+  The qualitative conclusion (positive effect, larger in City 1) is robust, but the exact size
+  depends on modelling choices, which is a typical weakness of RDiT.
+\end{itemize}
+
+\subsection*{(e) Comparison with the true effect}
+
+The true effects are $20\%$ (City 1) and $10\%$ (City 2). In log points these are
+$\ln(1.20)=0.182$ and $\ln(1.10)=0.095$. We test $H_0:\delta=\delta^{\text{true}}$ with the HAC
+standard errors:
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+ & $\hat\delta$ & SE & 95\% CI & $\delta^{\text{true}}$ & $t=(\hat\delta-\delta^{\text{true}})/\text{SE}$ \\
+\midrule
+City 1 & 0.190 & 0.040 & [0.111, 0.269] & 0.182 & 0.18 \\
+City 2 & 0.119 & 0.028 & [0.063, 0.174] & 0.095 & 0.82 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[leftmargin=*]
+  \item In terms of \emph{point estimates}, both are slightly \textbf{larger} than the true effect
+  ($+20.9\%$ vs.\ $20\%$; $+12.6\%$ vs.\ $10\%$), and the over-estimation is relatively larger for City~2.
+  \item However, \emph{statistically} we cannot reject that the estimates equal the true effects:
+  both true values lie inside the 95\% confidence intervals ($|t| = 0.18$ and $0.82 < 1.96$). Even if
+  the 20\%/10\% were interpreted directly as log points (0.20/0.10), they would still lie inside the
+  intervals. So the RDiT estimates are statistically \emph{not different} from the true effect;
+  they are only imprecise (the CIs are wide, about $\pm 8$ and $\pm 5.5$ percentage points).
+  \item Note that the 3-day delay by itself should bias $\hat\delta$ \emph{downward} (the first post
+  days are effectively untreated). When we account for the delay (cutoff at day 94), the estimates
+  become even larger (0.222 and 0.150), and for City 2 the true value 0.095 lies \emph{outside} the
+  95\% CI [0.116, 0.184]. This indicates an upward bias from another source---most likely the
+  quadratic trend failing to capture the concave counterfactual (it bends downward just before the
+  cutoff, Figure~\ref{fig:rdit}) and/or common time shocks; see (f).
+\end{itemize}
+
+\subsection*{(f) Potential downsides of RDiT without control units}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{No counterfactual for common shocks.} Without control cities we cannot distinguish the
+  program effect from any other change that happens around day 90 (macro shocks, seasonality,
+  platform-wide changes). A placebo RDiT with the same specification on the 10 \emph{untreated}
+  cities gives ``effects'' between $0.020$ and $0.060$ (average $\approx 0.037$, significant at 5\%
+  in 4 of 10 cities), although these cities were never treated. This spurious jump is of similar size
+  to the over-estimation found in (e), so part of $\hat\delta$ is not caused by the program.
+  \item \textbf{Strong dependence on the functional form of the trend.} The identification relies
+  entirely on extrapolating the time trend across the cutoff. With a strongly non-linear trend,
+  $\hat\delta$ moves from $0.11$ to $0.19$ (City 1) and from $0.04$ to $0.12$ (City 2) as the
+  polynomial order changes; high-order polynomials also behave poorly at the boundary.
+  \item \textbf{Cannot handle delayed or gradual effects well.} RDiT assumes a sharp jump; with a
+  3-day delay the jump is blurred and the estimate is attenuated or confounded with the post-period
+  trend change $f_2(t)$.
+  \item \textbf{Inference problems.} The ``running variable'' is time: observations are serially
+  correlated and the effective sample size near the cutoff is small, so naive OLS standard errors
+  understate uncertainty, and the estimates are imprecise.
+  \item \textbf{Only a short-run, local effect.} RDiT identifies the effect at the cutoff, not the
+  long-run or average effect, and long windows increase the risk that other time-varying factors
+  contaminate the estimate.
+\end{enumerate}
+A better design here would exploit the 10 control cities (e.g.\ difference-in-differences or
+synthetic control), which remove the common trend and common shocks nonparametrically.
+
+\appendix
+\section{Python Code}\label{app:code}
+\lstinputlisting[language=Python]{code/analysis.py}
+
+\end{document}
